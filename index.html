@@ -1,0 +1,294 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff8fb1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="识字乐园">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>多多的识字乐园</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:#5a2f43;font:600 18px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(#c9ecff 0%,#e9f7ff 45%,#fff5f8 100%) fixed;min-height:100dvh;overflow-x:hidden}
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#scene svg{position:absolute;width:100%}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:22px;padding:14px 20px;background:#fffdfd;box-shadow:0 4px #e7b7c7;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:4px solid #ff9f1c}
+.pink,.on{background:#ff7fa8;color:#fff;box-shadow:0 5px #d9577f}
+.green{background:#3fb26a;color:#fff;box-shadow:0 5px #2c8a4f}
+.sun{background:#ffd36b;box-shadow:0 5px #e2a73a}
+.sky{background:#bfe6ff;box-shadow:0 5px #86c2e8}
+main{width:min(960px,94%);margin:auto;text-align:center;padding:2vh 0 4vh}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:1vh auto 3vh;justify-content:center}
+h1{font-size:clamp(25px,5vw,44px);margin:0;letter-spacing:.04em;color:#d6487a;text-shadow:0 3px #fff}
+h2{font-size:20px;margin:6px 0 12px;color:#d6487a}
+small{display:block;font-size:15px;margin:6px 0;color:#8a6070}
+nav button,.row>button{flex:1}
+section{background:#ffffffb8;border-radius:34px;padding:clamp(14px,3vw,30px);box-shadow:0 6px #f3c9d7;backdrop-filter:blur(3px)}
+.pig{flex:none;height:auto;display:inline-block;vertical-align:middle}.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:22px 0}
+.lesson{position:relative;background:#fff;padding:14px 4px;border:3px solid #ffd6e3;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lesson b{display:block;font:400 clamp(34px,5vw,54px)/1.15 "Kaiti SC","STKaiti","KaiTi","楷体",serif;color:#5a2f43;margin:3px;order:2}
+.lesson .meta{display:contents}
+.lesson small{order:3}
+.lesson.won{border-color:#ffb3c9;background:#fff3f7}
+.apple{position:absolute;top:-10px;right:-6px;font-size:24px}
+.mix{background:#ffe3ec;box-shadow:0 5px #f0b2c6}
+.tools2{margin-top:14px}
+.tools2 button{font-size:17px}
+.basket{margin-top:20px;font-size:15px;color:#8a6070}
+.bar{height:14px;border-radius:10px;background:#ffe0ea;overflow:hidden;margin:8px auto 0;max-width:420px}
+.bar div{height:100%;background:linear-gradient(90deg,#ff9fbf,#ff6f9b);border-radius:10px}
+#vbanner{background:#fff1c9;border-radius:18px;padding:10px 14px;margin:0 0 14px;font-size:15px;color:#7a5a12}
+/* 学习页 */
+.play{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:1.4vh;padding-bottom:max(2vh,env(safe-area-inset-bottom))}
+.play header{margin:0 0 8px;justify-content:space-between}
+.play header button{padding:10px 16px}
+.play header span{font-size:16px;display:flex;align-items:center;gap:6px}
+.track{position:relative;background:#ffe0ea;height:12px;border-radius:10px}
+.track div{background:linear-gradient(90deg,#ff9fbf,#ff6f9b);height:100%;border-radius:10px;transition:width .3s}
+.track .runner{position:absolute;top:-11px;transition:left .3s;transform:translateX(-50%)}
+.card{flex:1;min-height:0;position:relative;background:#fffdfb;border-radius:36px;box-shadow:0 7px #f5c6d6;display:flex;align-items:center;justify-content:center;flex-direction:column;container-type:size;overflow:hidden;border:4px solid #ffe3ec}
+.card.flipin{animation:flipin .32s ease-out}
+@keyframes flipin{from{transform:perspective(900px) rotateY(80deg);opacity:.3}}
+.flipzone{width:100%;height:100%;padding:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0}
+.flipzone:active{transform:none}
+.face{font:400 min(83cqw,79cqh)/1.05 "Kaiti SC","STKaiti","KaiTi","楷体","PingFang SC",serif;color:#3d2230}
+.withpy .face{font-size:min(74cqw,64cqh)}
+.py{font:600 clamp(22px,9cqh,64px)/1 "Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif;color:#e0457a;letter-spacing:.04em}
+.hint{position:absolute;bottom:3%;left:0;right:0;color:#a57a8a;font-size:clamp(14px,4cqh,22px)}
+.spk{position:absolute;top:3%;left:3%;padding:10px 14px;font-size:clamp(18px,5cqh,30px);background:#ffe3ec;box-shadow:0 4px #f0b2c6;z-index:2}
+.chip{position:absolute;top:4%;right:4%;background:#fff1c9;color:#a8650b;border-radius:14px;padding:6px 12px;font-size:clamp(13px,3.6cqh,20px)}
+#status{font-size:14px;color:#a57a8a;margin:0 0 1cqh}
+.words{display:grid;grid-template-columns:1fr 1fr;width:98%;gap:2cqh 1.4%;padding:1%;margin:auto}
+.words button{position:relative;background:#fff3f7;padding:2cqh 6px;color:#3d2230;box-shadow:0 4px #f5c6d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqh}
+.words .w{font:400 min(10cqw,13cqh)/1.1 "Kaiti SC","STKaiti","KaiTi","楷体","PingFang SC",serif}
+.words .wtop{display:flex;align-items:center;justify-content:center;gap:6px;min-height:4.4cqh}
+.words .wp{font:600 min(3.5cqw,4.2cqh)/1 Arial,sans-serif;color:#b27a8f}
+.words i{font-style:normal;color:#e0457a}
+.words .tag{font:700 min(3.2cqw,3.8cqh)/1 Arial,sans-serif;background:#ffd36b;color:#6b3d00;border-radius:10px;padding:3px 7px}
+.tools{display:flex;align-items:center;justify-content:center;gap:8px;padding:1cqh 0 2cqh}
+.tools button{font-size:clamp(14px,4cqh,20px);padding:9px 13px;background:#ffe3ec;box-shadow:0 4px #f0b2c6}
+.play .row button{font-size:clamp(18px,3vw,26px)}
+/* 休息/过关 */
+.done{margin:8vh auto;max-width:560px}
+.done p{line-height:2;font-size:20px}
+/* 家长页 */
+.parent{text-align:left}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:20px;padding:14px;text-align:center;border:3px solid #ffe3ec}
+.stat b{display:block;font-size:30px;color:#e0457a}
+.stat span{font-size:14px;color:#8a6070}
+.box{background:#fff;border-radius:22px;padding:16px;margin:14px 0;border:3px solid #ffe3ec}
+.hardlist{display:flex;flex-wrap:wrap;gap:8px}
+.hardlist span{background:#fff3f7;border-radius:14px;padding:6px 10px;font-size:15px}
+.hardlist b{font:400 28px "Kaiti SC","STKaiti","KaiTi",serif;margin-right:4px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #f3c9d7;flex-wrap:wrap}
+.set:last-child{border:0}
+.seg{display:flex;gap:6px}.seg button{padding:8px 14px;font-size:16px}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.books div{font-size:15px}
+.danger{background:#ffe0e0;box-shadow:0 4px #f0a9a9;color:#a03030}
+.toast{position:fixed;left:50%;bottom:12vh;transform:translateX(-50%);background:#5a2f43;color:#fff;padding:12px 18px;border-radius:18px;font-size:16px;z-index:99;max-width:90vw;animation:fade 2.6s forwards}
+@keyframes fade{0%,85%{opacity:1}100%{opacity:0}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:98;overflow:hidden}
+.confetti span{position:absolute;top:-10vh;font-size:30px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(120vh) rotate(540deg)}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.lesson{flex-direction:row;justify-content:space-between;padding:8px 14px;font-size:15px;white-space:nowrap}.lesson .meta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}button{padding:12px 8px;font-size:16px}nav{gap:4px}nav button{padding:10px 2px;font-size:14px;white-space:nowrap}header{margin:1vh auto 2vh;gap:8px}.row{gap:8px}.play header span{font-size:14px}header small{font-size:12px}.lesson small{font-size:12px;margin:2px 0 0}.lesson b{font-size:34px;margin:0}.tools2{align-items:stretch}.tools2 button{font-size:15px;padding:12px 6px;white-space:nowrap}.basket{font-size:13px}.apple{font-size:18px;top:-8px}.row.wrap{flex-wrap:wrap}.wrap button:last-child{flex-basis:100%}.play header button{padding:10px}.tools{gap:5px}.stats{grid-template-columns:repeat(2,1fr)}.books{grid-template-columns:repeat(2,1fr)}.header-pig{width:72px;height:auto}}
+@media(max-height:520px){.play button{padding:6px 12px}.play .row button{font-size:17px}.play{gap:8px}.tools{padding:3px}.words button{padding:1cqh 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="scene" aria-hidden="true">
+<svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMin slice" style="top:0;height:26vh"><circle cx="350" cy="30" r="22" fill="#ffe27a" opacity=".9"/><g fill="#fff" opacity=".95"><ellipse cx="70" cy="34" rx="26" ry="11"/><ellipse cx="88" cy="27" rx="17" ry="12"/><ellipse cx="230" cy="46" rx="22" ry="9"/><ellipse cx="244" cy="40" rx="13" ry="9"/></g></svg>
+<svg viewBox="0 0 400 100" preserveAspectRatio="none" style="bottom:0;height:24vh"><path d="M0 55Q70 10 150 50T300 40T400 45V100H0Z" fill="#bfe8a4"/><path d="M0 75Q90 40 200 72T400 66V100H0Z" fill="#94d57c"/><g fill="#ff9fbf"><circle cx="40" cy="80" r="3"/><circle cx="120" cy="86" r="3"/><circle cx="260" cy="84" r="3"/><circle cx="350" cy="88" r="3"/></g><g fill="#ffe27a"><circle cx="40" cy="80" r="1.2"/><circle cx="120" cy="86" r="1.2"/><circle cx="260" cy="84" r="1.2"/><circle cx="350" cy="88" r="1.2"/></g></svg>
+</div>
+<main id="app"></main>
+<script>
+// 卡片格式：[字, 主读音, [[词语, 词语拼音, 该字在此词中的另一读音]], 课次, 补充/独体字标记, 多音字, 字族(第7册)]
+let D=[];
+const names='一二三四五六七',A=document.querySelector('main'),KEY='duoduoPig3',OLD='duoduoGarden2',DAY=864e5;
+const DEF={book:0,progress:{},wins:{},known:{},hard:{},opt:{py:0,sfx:1,rate:.76}};
+let TOTAL=0,LEVELS=0;
+// 顶部小猪佩奇形象
+let PIG='./peppa.png';
+const pig=(w,cls='')=>'<img class="pig '+cls+'" src="'+PIG+'" width="'+w+'" alt="小猪佩奇">';
+
+let state=load(),id,g,card,back=false,group=0,locked=false;
+function load(){
+ let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(!s){try{let o=JSON.parse(localStorage.getItem(OLD));if(o)s={book:o.book||0,progress:o.progress||{},wins:o.wins||{}}}catch{}}
+ let d=JSON.parse(JSON.stringify(DEF));s=Object.assign(d,s||{});s.opt=Object.assign({},DEF.opt,s.opt);return s
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
+const ck=([l,k])=>l+'-'+k, dueList=()=>Object.keys(state.hard).filter(k=>state.hard[k].due<=Date.now());
+function toast(m){let t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2700)}
+
+/* ---------- 朗读 ---------- */
+let zhVoice=null,voiceState='checking';
+function pickVoice(){
+ if(!window.speechSynthesis){voiceState='none';return}
+ let vs=speechSynthesis.getVoices();
+ zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)&&!/HK|TW/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang))||null;
+ if(zhVoice)voiceState='ok';else if(vs.length)voiceState='none'
+}
+function voiceChanged(){let b=document.getElementById('vbanner');if(b)b.hidden=voiceState!=='none';let p=document.getElementById('vstate');if(p)p.textContent=voiceText()}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();voiceChanged()}}else voiceState='none';
+setTimeout(()=>{pickVoice();if(voiceState==='checking')voiceState='unknown';voiceChanged()},1800);
+const voiceText=()=>({ok:'✅ 已找到中文语音：'+(zhVoice&&zhVoice.name),none:'⚠️ 这台设备没有中文朗读语音，请家长陪读，或换用 Safari / Chrome 浏览器',unknown:'❓ 浏览器没有报告语音列表，可以点「试听」看看有没有声音',checking:'正在检测…'})[voiceState];
+function stop(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch{}}
+function speak(text){
+ const fail=()=>toast('暂时无法朗读，和家人一起读吧 🐷');
+ if(voiceState==='none')return fail();
+ try{stop();let u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=state.opt.rate;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
+}
+// 读单字时带上一个词，帮助区分多音字：“长，长大的长”
+function sayChar(e){if(e)e.stopPropagation();speak(card[0]+'，'+card[2][0][0]+'的'+card[0])}
+function say(i){speak(card[2][i][0])}
+
+/* ---------- 音效 ---------- */
+let ac;
+function tone(seq){
+ if(!state.opt.sfx)return;
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime;
+ seq.forEach(([f,d,dl=0,type='sine'])=>{let o=ac.createOscillator(),gn=ac.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(.0001,t+dl);gn.gain.exponentialRampToValueAtTime(.22,t+dl+.02);gn.gain.exponentialRampToValueAtTime(.0001,t+dl+d);o.connect(gn).connect(ac.destination);o.start(t+dl);o.stop(t+dl+d+.05)})}catch{}
+}
+const SFX={flip:[[700,.1],[900,.1,.06]],know:[[784,.14],[1047,.26,.1]],again:[[392,.18,0,'triangle']],win:[[523,.2],[659,.2,.15],[784,.2,.3],[1047,.6,.45]],rest:[[660,.15],[880,.3,.12]]};
+function confetti(){let c=document.createElement('div');c.className='confetti';let em='🍎🌸⭐💗🍓🌼';for(let i=0;i<36;i++){let s=document.createElement('span');s.textContent=[...em][i%6];s.style.left=Math.random()*100+'vw';s.style.animationDuration=2+Math.random()*1.8+'s';s.style.animationDelay=Math.random()*.8+'s';c.appendChild(s)}document.body.appendChild(c);setTimeout(()=>c.remove(),4800)}
+
+/* ---------- 首页 ---------- */
+function home(n=state.book){
+ stop();state.book=n;save();A.className='';scrollTo(0,0);
+ let j=n*10,wins=Object.keys(state.wins).filter(k=>k.includes('-')).length,due=dueList().length,hc=Object.keys(state.hard).length;
+ let btn=(s,len,label,cl,showP=true)=>{let k=s+'-'+len,p=state.progress[k],w=state.wins[k];return '<button class="'+cl+(w?' won':'')+'" onclick="start('+s+','+len+')">'+(w?'<span class="apple">🍎</span>':'')+label+(showP&&p?'<small>继续 '+p.pos+'/'+p.list.length+'</small>':'')+'</button>'};
+ A.innerHTML='<header>'+pig(106,'bob header-pig')+'<div><h1>多多的识字乐园</h1><small>和小猪佩奇一起认字，闯过一关摘一个苹果 🍎</small></div></header>'
+ +'<section><div id="vbanner" '+(voiceState==='none'?'':'hidden')+'>⚠️ 这台设备暂时不能朗读中文，请家长陪着一起读哦</div>'
+ +'<nav>'+[...names].map((x,i)=>'<button class="'+(n===i?'on':'')+'" onclick="home('+i+')">'+x+'册</button>').join('')+'</nav>'
+ +'<div class="grid">'+D.slice(j,j+10).map((l,i)=>{let k=(j+i)+'-1',p=state.progress[k];return btn(j+i,1,'<span class="meta"><span>第 '+(j+i+1)+' 课</span><small>'+(p?'继续 '+p.pos+'/'+p.list.length:l.length+' 字')+'</small></span><b>'+l[0][0]+'</b>','lesson',false)}).join('')+'</div>'
+ +'<div class="row wrap">'+btn(j,5,'🌱 '+(j+1)+'–'+(j+5)+' 课混合','mix')+btn(j+5,5,'🌿 '+(j+6)+'–'+(j+10)+' 课混合','mix')+btn(j,10,'🌻 全册大混合','sun')+'</div>'
+ +'<div class="row tools2"><button class="'+(hc?'pink':'')+'" onclick="startHard()">🐷 生字本'+(hc?(due?' · 复习 '+due:' · '+hc+' 字'):' · 空')+'</button><button class="sky" onclick="parent()">👨‍👩‍👧 家长看这里</button></div></section>'
+ +'<div class="basket">佩奇的苹果篮 🧺 已摘 '+wins+' / '+LEVELS+'<br>认识 '+Object.keys(state.known).length+' / '+TOTAL+' 个字<div class="bar"><div style="width:'+100*wins/LEVELS+'%"></div></div><br>点字翻卡 · 点 🔊 听读音 · 每 10 张休息一下</div>'
+}
+
+/* ---------- 学习流程 ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const valid=p=>p&&Array.isArray(p.list)&&p.list.length&&p.pos<p.list.length&&p.list.every(x=>D[x[0]]&&D[x[0]][x[1]]);
+function start(s,len,fresh=false){
+ id=s+'-'+len;let old=state.progress[id];
+ if(fresh||!valid(old)){let list=D.slice(s,s+len).flatMap((l,i)=>l.map((_,k)=>[s+i,k]));if(len>1)shuffle(list);
+  old={list,pos:0,retry:[],title:len===1?'第 '+(s+1)+' 课':len===5?(s+1)+'–'+(s+5)+' 课':'第'+names[s/10]+'册',round:0}}
+ g=state.progress[id]=old;save();draw()
+}
+function startHard(fresh=false){
+ let hk=Object.keys(state.hard);
+ if(!hk.length){toast('生字本还是空的～学习时按「再练练」的字会自动放进来');return}
+ id='hard';let old=state.progress.hard;
+ if(fresh||!valid(old)){let due=dueList();let list=shuffle((due.length?due:hk).map(k=>k.split('-').map(Number)));
+  old={list,pos:0,retry:[],title:'生字本'+(due.length?'':' · 加练'),round:0,mode:'hard'}}
+ g=state.progress.hard=old;save();draw()
+}
+function draw(){
+ stop();back=false;locked=false;group=0;let [l,k]=g.list[g.pos];card=D[l][k];A.className='play';
+ let pct=100*g.pos/g.list.length;
+ A.innerHTML='<header><button onclick="home()">⌂ 回家</button><span>'+pig(28)+g.title+(g.round?' · 再练':'')+'　'+(g.pos+1)+' / '+g.list.length+'</span><button onclick="restart()">重来</button></header>'
+ +'<div class="track"><div style="width:'+pct+'%"></div><span class="runner" style="left:'+pct+'%">'+pig(30)+'</span></div><div class="card"></div><div class="row" id="actions"></div>';
+ front()
+}
+function anim(){let c=A.querySelector('.card');c.classList.remove('flipin');void c.offsetWidth;c.classList.add('flipin');return c}
+function front(){
+ back=false;stop();let [c,py,,L,extra,poly,root]=card,showPy=state.opt.py||poly||root,el=anim();
+ let tags=[];if(root)tags.push(extra?'独体字':'字族「'+root+'」');if(poly)tags.push('多音字');
+ el.classList.toggle('withpy',!!showPy);
+ el.innerHTML='<button class="flipzone" onclick="flip()" aria-label="翻开看词语">'+(showPy?'<span class="py">'+py+'</span>':'')+'<span class="face">'+c+'</span><span class="hint">点一下，看看能组什么词</span></button>'
+ +'<button class="spk" onclick="sayChar(event)" aria-label="读这个字">🔊</button>'+(tags.length?'<span class="chip">'+tags.join(' · ')+'</span>':'');
+ actions('<button class="pink" onclick="flip()">看词语 ↻</button><button class="green" onclick="next(false)">认识，下一个 →</button>')
+}
+function actions(html){document.getElementById('actions').innerHTML=html}
+function flip(){
+ if(!back)tone(SFX.flip);back=true;let [c,py,w,l,extra,poly,root]=card,ws=w.slice(group,group+4),el=anim();
+ el.classList.remove('withpy');
+ el.innerHTML='<small id="status">第 '+l+' 课'+(root?(extra?' · 独体字':' · 字族「'+root+'」'):'')+' · 点词听读'+(poly?' · 黄色小标是另一个读音':'')+'</small><div class="words">'
+ +ws.map(([v,vp,t],i)=>'<button onclick="say('+(group+i)+')">'+((state.opt.py||t)?'<span class="wtop">'+(state.opt.py?'<span class="wp">'+vp+'</span>':'')+(t?'<span class="tag">'+t+'</span>':'')+'</span>':'')+'<span class="w">'+v.replaceAll(c,'<i>'+c+'</i>')+'</span></button>').join('')
+ +'</div><div class="tools"><button onclick="front()">↶ 再看字</button>'+(w.length>4?'<button onclick="more()">换一组 '+(group/4+1)+'/'+Math.ceil(w.length/4)+'</button>':'')+'</div>';
+ actions('<button class="sun" onclick="next(true)">再练练</button><button class="green" onclick="next(false)">我会啦 ✓</button>')
+}
+function more(){group=group+4>=card[2].length?0:group+4;flip()}
+function restart(){if(confirm('重新开始这一关吗？'))again()}
+function again(){if(id==='hard')startHard(true);else start(...id.split('-').map(Number),true)}
+function markHard(k){let h=state.hard[k]||{n:0,box:0};h.n++;h.box=0;h.due=Date.now();state.hard[k]=h}
+// 生字本复习间隔：1 天 → 2 天 → 4 天，连续答对 4 次就毕业
+function promote(k){let h=state.hard[k];if(!h)return;h.box++;if(h.box>=4)delete state.hard[k];else{let d=new Date();d.setHours(4,0,0,0);h.due=d.getTime()+[1,2,4][h.box-1]*DAY}}
+function next(isAgain){
+ if(locked)return;locked=true;back=false;stop();let cur=g.list[g.pos],k=ck(cur);
+ if(isAgain){g.retry.push(cur);markHard(k);tone(SFX.again)}
+ else{state.known[k]=1;if(g.mode==='hard')promote(k);tone(SFX.know)}
+ g.pos++;save();
+ if(g.pos===g.list.length){
+  if(g.retry.length){g.list=g.retry;g.retry=[];g.pos=0;g.round++;save();pause('还有 '+g.list.length+' 个字','佩奇陪你再练一遍吧','再练一次','draw()')}
+  else if(g.mode==='hard'){delete state.progress.hard;save();tone(SFX.win);confetti();pause('生字复习完成！','佩奇为多多鼓掌 👏','再复习一遍','startHard(true)',1)}
+  else{state.wins[id]=1;delete state.progress[id];save();tone(SFX.win);confetti();pause('多多，摘到苹果啦！🍎',g.title+' 完成了','再玩一次','again()',1)}
+ }else if(g.pos%10===0){tone(SFX.rest);pause('又读了 10 个字！','看看远处，和佩奇一起伸个懒腰吧','继续玩','draw()')}
+ else draw()
+}
+function pause(title,msg,btn,act,done){
+ A.className='';scrollTo(0,0);A.innerHTML='<section class="done">'+pig(130,'bob')+'<h1>'+title+'</h1><p>'+msg+'</p><div class="row"><button onclick="home()">回家</button><button class="'+(done?'pink':'green')+'" onclick="'+act+'">'+btn+'</button></div></section>'
+}
+
+/* ---------- 家长页 ---------- */
+function parent(){
+ stop();A.className='';scrollTo(0,0);
+ let wins=Object.keys(state.wins).filter(k=>k.includes('-')).length,hk=Object.entries(state.hard).sort((a,b)=>b[1].n-a[1].n),o=state.opt;
+ let charOf=k=>{let [l,i]=k.split('-').map(Number);return D[l]&&D[l][i]},known=state.known;
+ let books=[...names].map((x,b)=>{let tot=0,kn=0;D.slice(b*10,b*10+10).forEach((l,li)=>l.forEach((_,i)=>{tot++;if(known[(b*10+li)+'-'+i])kn++}));return '<div>'+x+'册　'+kn+' / '+tot+'<div class="bar"><div style="width:'+100*kn/tot+'%"></div></div></div>'}).join('');
+ let seg=(key,vals)=>'<div class="seg">'+vals.map(([v,t])=>'<button class="'+(o[key]==v?'on':'')+'" onclick="setOpt(\''+key+'\','+v+')">'+t+'</button>').join('')+'</div>';
+ A.innerHTML='<header>'+pig(64)+'<div><h1>家长看这里</h1><small>学习情况和设置</small></div></header><section class="parent">'
+ +'<div class="stats"><div class="stat"><b>'+Object.keys(known).length+'</b><span>认识的字 / '+TOTAL+'</span></div><div class="stat"><b>'+wins+'</b><span>摘到的苹果 / '+LEVELS+'</span></div><div class="stat"><b>'+hk.length+'</b><span>生字本里的字</span></div><div class="stat"><b>'+dueList().length+'</b><span>今天要复习</span></div></div>'
+ +'<div class="box"><h2>各册进度</h2><div class="books">'+books+'</div></div>'
+ +'<div class="box"><h2>最常「再练练」的字</h2>'+(hk.length?'<div class="hardlist">'+hk.slice(0,20).map(([k,h])=>{let c=charOf(k);return c?'<span><b>'+c[0]+'</b>'+h.n+' 次</span>':''}).join('')+'</div><small>按「再练练」的字会自动进入生字本，按 1 天、2 天、4 天的间隔安排复习，连续答对 4 次就毕业。</small>':'<small>还没有。学习时按「再练练」的字会出现在这里。</small>')+'</div>'
+ +'<div class="box"><h2>设置</h2>'
+ +'<div class="set"><span>拼音显示<small>多音字始终显示拼音</small></span>'+seg('py',[[0,'只标多音字'],[1,'全部显示']])+'</div>'
+ +'<div class="set"><span>音效</span>'+seg('sfx',[[1,'开'],[0,'关']])+'</div>'
+ +'<div class="set"><span>朗读速度</span>'+seg('rate',[[.6,'慢'],[.76,'适中'],[.95,'正常']])+'</div>'
+ +'<div class="set"><span>朗读语音<small id="vstate">'+voiceText()+'</small></span><button onclick="speak(\'多多你好，我是小猪佩奇\')">🔊 试听</button></div></div>'
+ +'<div class="box"><h2>下载离线版与放到主屏幕</h2><div class="set"><span>保存为单文件 HTML<small>可发给手机、iPad 离线直接打开</small></span><button class="pink" onclick="downloadHtml()">📥 下载 HTML</button></div><small>iPhone / iPad：用 Safari 打开 → 点「分享」→「添加到主屏幕」。<br>安卓：用 Chrome 打开 → 右上角菜单 →「添加到主屏幕」。<br>进度保存在这台设备的浏览器里，换设备或清除浏览器数据会丢失。</small></div>'
+ +'<div class="box"><h2>重置</h2><div class="row wrap"><button class="danger" onclick="resetHard()">清空生字本</button><button class="danger" onclick="resetAll()">清空全部进度</button></div></div>'
+ +'<div class="row" style="margin-top:16px"><button class="pink" onclick="home()">← 回到乐园</button></div></section>'
+}
+function setOpt(k,v){state.opt[k]=v;save();parent();if(k==='sfx'&&v)tone(SFX.know)}
+function resetHard(){if(confirm('确定清空生字本吗？')){state.hard={};delete state.progress.hard;save();parent()}}
+function resetAll(){if(confirm('确定清空全部进度吗？苹果、认识的字和生字本都会清零。')&&confirm('真的要清空吗？此操作不能撤销。')){let opt=state.opt;state=JSON.parse(JSON.stringify(DEF));state.opt=opt;save();toast('已清空，重新开始吧！');home(0)}}
+async function downloadHtml(){
+ let pigUri=PIG;
+ if(!pigUri.startsWith('data:')){try{let im=new Image();im.src=PIG;await im.decode();let c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);pigUri=c.toDataURL('image/png')}catch{}}
+ let doc=document.documentElement.cloneNode(true),m=doc.querySelector('#app');m.innerHTML='';m.className='';
+ doc.querySelectorAll('.toast,.confetti,link[rel="icon"],link[rel="apple-touch-icon"],link[rel="manifest"]').forEach(x=>x.remove());
+ let sc=[...doc.querySelectorAll('script')].pop();
+ sc.textContent=sc.textContent.replace('let D=[];','const D='+JSON.stringify(D)+';').replace("let PIG='./peppa.png';","const PIG="+JSON.stringify(pigUri)+";").replace(/boot\(\);?/,'home();');
+ let url=URL.createObjectURL(new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html;charset=utf-8'}));
+ let a=document.createElement('a');a.href=url;a.download='多多的识字乐园.html';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);toast('已开始下载 多多的识字乐园.html')
+}
+
+/* ---------- 键盘：空格翻卡，← 再练练，→ 我会啦 ---------- */
+addEventListener('keydown',e=>{
+ if(A.className!=='play')return;
+ if((e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();back?front():flip()}
+ else if(e.key==='ArrowLeft'&&back)next(true);
+ else if(e.key==='ArrowRight')next(false);
+});
+
+/* ---------- 主屏幕图标 ---------- */
+(function icon(){if(document.querySelector('link[rel="manifest"]'))return;try{let img=new Image();img.onload=()=>{try{let c=document.createElement('canvas');c.width=c.height=192;let x=c.getContext('2d');x.fillStyle='#ffe3ec';x.fillRect(0,0,192,192);let r=Math.min(164/img.width,164/img.height),w=img.width*r,h=img.height*r;x.drawImage(img,(192-w)/2,(192-h)/2,w,h);let url=c.toDataURL('image/png');
+ const link=(rel,href)=>{let l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)};link('icon',url);link('apple-touch-icon',url);
+ if(location.protocol.startsWith('http'))link('manifest',URL.createObjectURL(new Blob([JSON.stringify({name:'多多的识字乐园',short_name:'识字乐园',display:'standalone',start_url:location.href,background_color:'#fff5f8',theme_color:'#ff8fb1',icons:[{src:url,sizes:'192x192',type:'image/png'}]})],{type:'application/manifest+json'})))}catch{}};
+ img.src=PIG}catch{}})();
+
+async function boot(){
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ A.innerHTML='<section class="done"><p>小猪佩奇正在打开识字乐园…</p></section>';
+ let parts=await Promise.all([0,1,2,3,4,5,6,7].map(i=>fetch('./d'+i+'.json').then(r=>r.json())));
+ D=parts.flat();TOTAL=D.reduce((a,l)=>a+l.length,0);LEVELS=D.length/10*13;
+ home()
+}
+boot()
+</script></body></html>
